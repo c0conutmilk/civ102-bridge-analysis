@@ -1,6 +1,5 @@
 function [Venv, Menv] = calculateLoadEnvelopes(p)
-%CALCULATELOADENVELOPES Finds maximum absolute shear and maximum moment
-% at every position for each train load case and both travel directions.
+% finds maximum absolute shear and maximum moment at every position for each train load case and both travel directions.
 
 Venv = zeros(size(p.allLoads,1),p.N);
 Menv = zeros(size(p.allLoads,1),p.N);
