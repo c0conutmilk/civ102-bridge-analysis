@@ -2,7 +2,7 @@
 
 MATLAB structural analysis of the initial bridge design and final bridge design.
 
-## Running the analysis
+# Running the analysis
 
 1. Open MATLAB.
 2. Set the Current Folder to this repository's root directory.
@@ -12,7 +12,7 @@ The script calculates moving-train shear-force and bending-moment envelopes,
 section properties, stresses, factors of safety, plots, and the final design's
 mass and strength-to-weight ratio.
 
-## Project organization
+# Project organization
 
 - `main.m`: coordinates the full analysis.
 - `parameters/`: project dimensions, material properties, loads, and design data.
