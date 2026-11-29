@@ -1,6 +1,5 @@
 function s = calculateSectionProperties(x,p,design)
-%CALCULATESECTIONPROPERTIES Calculates section properties and local
-%thin-plate buckling capacities at every position along the bridge.
+%calculates section properties and local thin-plate buckling capacities at every position along the bridge.
 
 N = numel(x);
 s.ybar = zeros(1,N);
@@ -37,8 +36,7 @@ for i = 1:N
 
         rects = [100 p.t p.Hfinal-p.t]; % deck
         for k = 1:n
-            rects = [rects; p.webSpacing-2*p.t, p.t, ...
-                p.Hfinal-(k+1)*p.t]; %#ok<AGROW>
+            rects = [rects; p.webSpacing-2*p.t, p.t, p.Hfinal-(k+1)*p.t]; %#ok<AGROW>
         end
         rects = [rects;
                  2*p.tabWidth p.t p.Hfinal-2*p.t;
@@ -70,8 +68,7 @@ for i = 1:N
         bottomEdge = yb(r);
         topEdge = min(yb(r)+h(r),s.ybar(i));
         if topEdge > bottomEdge
-            Qc = Qc+b(r)*(topEdge-bottomEdge)* ...
-                (s.ybar(i)-(bottomEdge+topEdge)/2);
+            Qc = Qc+b(r)*(topEdge-bottomEdge)* (s.ybar(i)-(bottomEdge+topEdge)/2);
         end
     end
 
