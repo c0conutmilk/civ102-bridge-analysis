@@ -1,5 +1,5 @@
 function printMassReport(m)
-%PRINTMASSREPORT Prints component mass and final strength-to-weight ratio.
+% prints component mass and final strength-to-weight ratio.
 
 fprintf("\n================================================================\n");
 fprintf("Final design - mass and strength-to-weight\n");
