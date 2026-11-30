@@ -1,5 +1,5 @@
 function plotAnalysisResults(result,p)
-%PLOTANALYSISRESULTS Creates and saves shear and moment capacity plots.
+% creates and saves shear and moment capacity plots
 
 x = p.x;
 V = result.V;
@@ -10,13 +10,13 @@ fosMin = result.analysis.minFOS;
 [ Vmax,~ ] = max(V);
 [ Mmax,~ ] = max(M);
 
-% Save generated figures in the repository's results folder.
+% save generated figures in the repository's results folder
 resultsFolder = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results');
 if ~exist(resultsFolder,'dir')
     mkdir(resultsFolder);
 end
 
-% Shear force and shear-related capacities.
+% shear force and shear-related capacities
 figure;
 plot(x,V,"k","LineWidth",2);
 hold on;
@@ -32,7 +32,7 @@ ylabel("V (N)");
 legend("Shear force envelope","Matboard shear","Glue shear","Shear buckling");
 saveas(gcf,fullfile(resultsFolder,result.fileTag+"_shear.png"));
 
-% Bending moment and bending-related capacities.
+% bending moment and bending-related capacities
 inside = 2:numel(x)-1;
 figure;
 plot(x,M,"k","LineWidth",2);
