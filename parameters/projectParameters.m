@@ -1,5 +1,5 @@
 function p = projectParameters()
-%PROJECTPARAMETERS Stores the bridge geometry, material properties, and loads.
+% stores the bridge geometry, material properties, and loads.
 
 % Bridge span and discretized positions.
 p.L = 1200;                         % support centre-to-centre span [mm]
