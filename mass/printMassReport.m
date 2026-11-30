@@ -10,8 +10,6 @@ for k = 1:numel(m.pieceNames)
         m.pieceMass(k),100*m.pieceMass(k)/m.totalMass);
 end
 
-fprintf("Total mass = %.0f g (weight = %.2f N), uses %.0f%% of the sheet area\n", ...
-    m.totalMass,m.bridgeWeight,m.sheetAreaPercentage);
-fprintf("Strength-to-weight = %.0f N / %.2f N = %.0f\n", ...
-    m.predictedFailureLoad,m.bridgeWeight,m.strengthToWeight);
+fprintf("Total mass = %.0f g (weight = %.2f N), uses %.0f%% of the sheet area\n", m.totalMass,m.bridgeWeight,m.sheetAreaPercentage);
+fprintf("Strength-to-weight = %.0f N / %.2f N = %.0f\n", m.predictedFailureLoad,m.bridgeWeight,m.strengthToWeight);
 end
