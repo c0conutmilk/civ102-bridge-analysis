@@ -1,5 +1,5 @@
 function s = calculateSectionProperties(x,p,design)
-%calculates section properties and local thin-plate buckling capacities at every position along the bridge.
+% calculates section properties and local thin-plate buckling capacities at every position along the bridge.
 
 N = numel(x);
 s.ybar = zeros(1,N);
@@ -17,7 +17,7 @@ s.nLayers = zeros(1,N);
 
 for i = 1:N
     if design.type == "initial"
-        % Design 0: constant cross-section along the bridge.
+        % design 0: constant cross-section along the bridge
         rects = [100  p.t  75;
                  2*5  p.t  75-p.t;
                  2*p.t 75-p.t p.t;
@@ -30,7 +30,7 @@ for i = 1:N
         webTop = 75+p.t-p.t/2;
         hWeb = 75;
     else
-        % Final design: count inner deck layers present at this position.
+        % final design: count inner deck layers present at this position
         n = sum(p.layerStarts <= x(i) & x(i) <= p.L-p.layerStarts);
         s.nLayers(i) = n;
 
@@ -52,7 +52,7 @@ for i = 1:N
         hWeb = p.Hfinal-2*p.t;
     end
 
-    % Composite-section centroid and second moment of area.
+    % composite-section centroid and second moment of area
     b = rects(:,1);
     h = rects(:,2);
     yb = rects(:,3);
@@ -62,7 +62,7 @@ for i = 1:N
     s.ybar(i) = sum(A.*yc)/sum(A);
     s.I(i) = sum(b.*h.^3/12 + A.*(yc-s.ybar(i)).^2);
 
-    % First moment of area about the neutral axis.
+    % first moment of area about the neutral axis
     Qc = 0;
     for r = 1:numel(b)
         bottomEdge = yb(r);
@@ -75,11 +75,11 @@ for i = 1:N
     s.Qcent(i) = Qc;
     s.Qglue(i) = A(1)*(yc(1)-s.ybar(i));
 
-    % Dimensions used in stress and buckling calculations.
+    % dimensions used in stress and buckling calculations
     s.ytop(i) = H-s.ybar(i);
     s.b3(i) = webTop-s.ybar(i);
 
-    % Web panel length between adjacent diaphragms.
+    % web panel length between adjacent diaphragms
     diaPos = design.diaphragmPositions;
     if x(i) >= p.L
         a = p.L-max(diaPos(diaPos < p.L));
@@ -87,7 +87,7 @@ for i = 1:N
         a = min(diaPos(diaPos > x(i)))-max(diaPos(diaPos <= x(i)));
     end
 
-    % Thin-plate buckling capacities.
+    % thin-plate buckling capacities
     s.sigmaBuck1(i) = 4*p.K*(tFlange/b1)^2;
     s.sigmaBuck2(i) = 0.425*p.K*(p.t/b2)^2;
     s.sigmaBuck3(i) = 6*p.K*(p.t/s.b3(i))^2;
