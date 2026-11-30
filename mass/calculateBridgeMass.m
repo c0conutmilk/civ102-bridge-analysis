@@ -1,5 +1,5 @@
 function m = calculateBridgeMass(p,governingFOS,trainLoad)
-%CALCULATEBRIDGEMASS Estimates final bridge mass and strength-to-weight.
+% estimates final bridge mass and strength-to-weight.
 
 gPerArea = 750/(813*1016);  % grams per mm^2; one sheet is 813 x 1016 mm
 bridgeLength = 1260;
