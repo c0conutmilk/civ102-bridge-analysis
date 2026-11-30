@@ -1,19 +1,19 @@
 % CIV102 Bridge Design Project - Structural Analysis
-% Runs Design 0 under Load Case 1 and the final design under Load Case 2.
+% runs Design 0 under Load Case 1 and the final design under Load Case 2.
 
 clear; clc; close all;
 
-% Make functions in project subfolders available.
+% make functions in project subfolders available
 projectRoot = fileparts(mfilename('fullpath'));
 addpath(genpath(projectRoot));
 
-% Load project dimensions, material properties, loads, and design data.
+% load project dimensions, material properties, loads, and design data
 p = projectParameters();
 
-% Calculate shear-force and bending-moment envelopes for both load cases.
+% calculate shear-force and bending-moment envelopes for both load cases
 [Venv, Menv] = calculateLoadEnvelopes(p);
 
-% Analyse each design using its corresponding load case.
+% analyse each design using its corresponding load case
 results = struct([]);
 for d = 1:numel(p.designs)
     design = p.designs(d);
@@ -34,7 +34,6 @@ for d = 1:numel(p.designs)
     plotAnalysisResults(results(d), p);
 end
 
-% Calculate mass and strength-to-weight ratio for the final design.
-massResults = calculateBridgeMass(p, results(end).analysis.governingFOS, ...
-    results(end).load);
+% calculate mass and strength-to-weight ratio for the final design
+massResults = calculateBridgeMass(p, results(end).analysis.governingFOS, results(end).load);
 printMassReport(massResults);
