@@ -48,7 +48,6 @@ grid on;
 title(result.name+": moment capacity");
 xlabel("x (mm)");
 ylabel("M (N*mm)");
-legend("Bending moment envelope","Flexural tension","Flexural compression", ...
-    "Deck buckling, between webs","Deck buckling, tips","Web buckling");
+legend("Bending moment envelope","Flexural tension","Flexural compression", "Deck buckling, between webs","Deck buckling, tips","Web buckling");
 saveas(gcf,fullfile(resultsFolder,result.fileTag+"_moment.png"));
 end
