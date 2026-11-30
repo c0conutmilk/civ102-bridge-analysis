@@ -24,8 +24,7 @@ p.K = pi^2*p.E/(12*(1-p.mu^2));
 loadLC1 = ones(1,6)*400/6;
 locoWeight = 182;
 freightWeight = 135;
-loadLC2 = [locoWeight locoWeight freightWeight freightWeight ...
-    freightWeight freightWeight]/2;
+loadLC2 = [locoWeight locoWeight freightWeight freightWeight freightWeight freightWeight]/2;
 
 p.allLoads = [loadLC1; loadLC2];
 p.trainWeight = sum(p.allLoads,2).';
